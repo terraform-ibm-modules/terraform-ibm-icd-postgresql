@@ -68,8 +68,8 @@ variable "member_zones" {
   default     = null
 
   validation {
-    condition     = var.member_zones == null || (local.is_gen2 && var.members == 1 && length(var.member_zones) == 1)
-    error_message = "`member_zones` requires a Gen2 `plan`, `members` set to 1 and exactly one zone."
+    condition     = var.member_zones == null ? true : (local.is_gen2 && var.members == 1 && length(var.member_zones) == 1)
+    error_message = "`member_zones` is only supported for Gen2 instances with `members` set to 1 and exactly one zone, remove `member_zones`, or select a Gen2 `plan`, set `members` to 1 and specify exactly one zone."
   }
 }
 
