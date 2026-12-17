@@ -675,6 +675,17 @@
               "key": "members"
             },
             {
+              "key": "member_zones",
+              "type": "array",
+              "custom_config": {
+                "grouping": "deployment",
+                "original_grouping": "deployment",
+                "config_constraints": {
+                  "type": "string"
+                }
+              }
+            },
+            {
               "key": "member_memory_mb"
             },
             {

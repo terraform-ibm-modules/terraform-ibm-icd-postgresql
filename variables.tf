@@ -62,6 +62,17 @@ variable "members" {
   # Validation is done in the Terraform plan phase by the IBM provider, so no need to add extra validation here.
 }
 
+variable "member_zones" {
+  type        = list(string)
+  description = "The availability zone of the single member, for example `[\"eu-de-1\"]`. Only supported when `members` is 1 and must contain exactly one zone. Cannot be changed after provisioning. [Learn more](https://cloud.ibm.com/docs/cloud-databases-gen2?topic=cloud-databases-gen2-single-node)."
+  default     = null
+
+  validation {
+    condition     = var.member_zones == null ? true : (local.is_gen2 && var.members == 1 && length(var.member_zones) == 1)
+    error_message = "`member_zones` is only supported for Gen2 instances with `members` set to 1 and exactly one zone, remove `member_zones`, or select a Gen2 `plan`, set `members` to 1 and specify exactly one zone."
+  }
+}
+
 variable "cpu_count" {
   type        = number
   description = "Allocated dedicated CPU per member. For shared CPU, set to 0. [Learn more](https://cloud.ibm.com/docs/databases-for-postgresql?topic=databases-for-postgresql-resources-scaling)"

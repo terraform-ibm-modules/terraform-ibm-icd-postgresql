@@ -282,7 +282,7 @@ func setupFullyConfigurableGen2Options(t *testing.T, prefix string) (*testschema
 		},
 	}
 
-	region := "ca-tor"
+	region := "eu-de"
 	latestVersion, _ := GetVersionsGen2(region, "standard-gen2")
 	options.TerraformVars = []testschematic.TestSchematicTerraformVar{
 		{Name: "prefix", Value: options.Prefix, DataType: "string"},
@@ -297,6 +297,8 @@ func setupFullyConfigurableGen2Options(t *testing.T, prefix string) (*testschema
 		{Name: "kms_encryption_enabled", Value: true, DataType: "bool"},
 		{Name: "existing_kms_instance_crn", Value: permanentResources["kp_multitenant_us_south_crn"], DataType: "string"},
 		{Name: "postgresql_version", Value: latestVersion, DataType: "string"}, // Always lock this test into the latest supported PostgreSQL version
+		{Name: "members", Value: 1, DataType: "number"},
+		{Name: "member_zones", Value: []string{region + "-1"}, DataType: "list(string)"},
 	}
 
 	return options, uniqueResourceGroup

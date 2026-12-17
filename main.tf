@@ -296,6 +296,7 @@ resource "ibm_database" "postgresql_db" {
         for_each = var.remote_leader_crn == null ? [1] : []
         content {
           allocation_count = var.members
+          member_zones     = var.member_zones
         }
       }
     }
@@ -322,6 +323,7 @@ resource "ibm_database" "postgresql_db" {
         for_each = var.remote_leader_crn == null ? [1] : []
         content {
           allocation_count = var.members
+          member_zones     = var.member_zones
         }
       }
     }
@@ -345,6 +347,7 @@ resource "ibm_database" "postgresql_db" {
         for_each = var.remote_leader_crn == null ? [1] : []
         content {
           allocation_count = var.members
+          member_zones     = var.member_zones
         }
       }
     }

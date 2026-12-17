@@ -83,6 +83,12 @@ variable "members" {
   default     = 2
 }
 
+variable "member_zones" {
+  type        = list(string)
+  description = "The availability zone of the single member, for example `[\"eu-de-1\"]`. Only supported when `members` is 1 and must contain exactly one zone. Cannot be changed after provisioning. [Learn more](https://cloud.ibm.com/docs/cloud-databases-gen2?topic=cloud-databases-gen2-single-node)."
+  default     = null
+}
+
 variable "member_memory_mb" {
   type        = number
   description = "The memory per member that is allocated. [Learn more](https://cloud.ibm.com/docs/databases-for-postgresql?topic=databases-for-postgresql-resources-scaling)"
