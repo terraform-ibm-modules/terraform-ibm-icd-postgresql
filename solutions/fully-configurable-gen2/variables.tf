@@ -85,7 +85,7 @@ variable "members" {
 
 variable "member_zones" {
   type        = list(string)
-  description = "The availability zone of the single member, for example `[\"eu-de-1\"]`. Only supported when `members` is 1 and must contain exactly one zone. Cannot be changed after provisioning. This feature is in Beta and is currently available in the `eu-de` and `eu-fr2` regions."
+  description = "The availability zone of the single member, for example `[\"eu-de-1\"]`. Only supported when `members` is 1 and must contain exactly one zone. Cannot be changed after provisioning."
   default     = null
 }
 
