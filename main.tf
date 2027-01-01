@@ -293,7 +293,7 @@ resource "ibm_database" "postgresql_db" {
         allocation_mb = var.disk_mb
       }
       dynamic "members" {
-        for_each = var.remote_leader_crn == null ? [1] : []
+        for_each = var.remote_leader_crn == null || local.is_gen2 ? [1] : []
         content {
           allocation_count = var.members
           member_zones     = var.member_zones
@@ -320,7 +320,7 @@ resource "ibm_database" "postgresql_db" {
         allocation_count = var.cpu_count
       }
       dynamic "members" {
-        for_each = var.remote_leader_crn == null ? [1] : []
+        for_each = var.remote_leader_crn == null || local.is_gen2 ? [1] : []
         content {
           allocation_count = var.members
           member_zones     = var.member_zones
@@ -344,7 +344,7 @@ resource "ibm_database" "postgresql_db" {
         allocation_count = var.cpu_count
       }
       dynamic "members" {
-        for_each = var.remote_leader_crn == null ? [1] : []
+        for_each = var.remote_leader_crn == null || local.is_gen2 ? [1] : []
         content {
           allocation_count = var.members
           member_zones     = var.member_zones

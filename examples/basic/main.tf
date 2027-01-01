@@ -97,18 +97,21 @@ resource "time_sleep" "wait_time" {
 # ICD postgresql read-only-replica
 ##############################################################################
 module "read_only_replica_postgresql_db" {
-  count               = local.is_gen2 ? 0 : var.read_only_replicas_count
-  source              = "../.."
-  resource_group_id   = module.resource_group.resource_group_id
-  name                = "${var.prefix}-read-only-replica-${count.index}"
-  region              = var.region
-  resource_tags       = var.resource_tags
-  access_tags         = var.access_tags
-  postgresql_version  = var.postgresql_version
-  remote_leader_crn   = module.database.crn
-  deletion_protection = false
-  member_host_flavor  = local.classic_host_flavor
-  memory_mb           = 4096  # Must be an increment of 384 megabytes. The minimum size of a read-only replica is 2 GB RAM, new hosting model minimum is 4 GB RAM.
-  disk_mb             = 10240 # Must be an increment of 512 megabytes. The minimum size of a read-only replica is 5 GB of disk
-  depends_on          = [time_sleep.wait_time[0]]
+  count                                 = local.is_gen2 && var.gen1_leader_crn == null ? 0 : var.read_only_replicas_count
+  source                                = "../.."
+  resource_group_id                     = module.resource_group.resource_group_id
+  name                                  = "${var.prefix}-read-only-replica-${count.index}"
+  region                                = var.region
+  plan                                  = var.plan
+  resource_tags                         = var.resource_tags
+  access_tags                           = var.access_tags
+  postgresql_version                    = var.postgresql_version
+  service_endpoints                     = local.is_gen2 ? var.service_endpoints : "private"
+  remote_leader_crn                     = local.is_gen2 ? var.gen1_leader_crn : module.database.crn
+  deletion_protection                   = false
+  member_host_flavor                    = local.is_gen2 ? local.gen2_host_flavor : local.classic_host_flavor
+  memory_mb                             = 4096  # Classic: multiple of 384 MB, minimum 4 GB for a replica. Gen2: set by host flavor, keep the default
+  disk_mb                               = 10240 # Must be an increment of 512 megabytes. The minimum size of a read-only replica is 5 GB of disk
+  skip_independent_backup_auth_policies = local.is_gen2
+  depends_on                            = [time_sleep.wait_time]
 }

@@ -57,6 +57,17 @@ variable "service_endpoints" {
   }
 }
 
+variable "gen1_leader_crn" {
+  type        = string
+  description = "The CRN of an existing Gen1 (classic) PostgreSQL instance in the same region, to use as the leader of the read-only replicas, as Gen2 read-only replicas currently require a Gen1 leader."
+  default     = null
+
+  validation {
+    condition     = var.gen1_leader_crn == null || can(regex("-gen2$", var.plan))
+    error_message = "`gen1_leader_crn` can only be set when `plan` is a Gen2 plan (for example `standard-gen2`)."
+  }
+}
+
 variable "read_only_replicas_count" {
   type        = number
   description = "Number of read-only replicas per leader"
