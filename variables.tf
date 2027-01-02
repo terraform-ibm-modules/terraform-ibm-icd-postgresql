@@ -42,13 +42,6 @@ variable "remote_leader_crn" {
   type        = string
   description = "A CRN of the leader database to make the replica(read-only) deployment. The leader database is created by a database deployment with the same service ID. A read-only replica is set up to replicate all of your data from the leader deployment to the replica deployment by using asynchronous replication. For more information, see https://cloud.ibm.com/docs/databases-for-postgresql?topic=databases-for-postgresql-read-only-replicas"
   default     = null
-
-  # Gen2 remote_leader_crn is not supported yet
-  validation {
-    condition     = local.is_classic || (local.is_gen2 && var.remote_leader_crn == null)
-    error_message = "`remote_leader_crn` is only supported for classic instances, remove `remote_leader_crn` or select a classic `plan`."
-  }
-
 }
 
 ##############################################################################
@@ -230,19 +223,19 @@ variable "deletion_protection" {
 variable "update_timeout" {
   type        = string
   description = "A database update may require a longer timeout for the update to complete. The default is 120 minutes. Set this variable to change the `update` value in the `timeouts` block. [Learn more](https://developer.hashicorp.com/terraform/language/resources/syntax#operation-timeouts)."
-  default     = "120m"
+  default     = "180m"
 }
 
 variable "create_timeout" {
   type        = string
   description = "A database creation may require a longer timeout for the creation to complete. The default is 120 minutes. Set this variable to change the `create` value in the `timeouts` block. [Learn more](https://developer.hashicorp.com/terraform/language/resources/syntax#operation-timeouts)."
-  default     = "120m"
+  default     = "180m"
 }
 
 variable "delete_timeout" {
   type        = string
   description = "A database deletion may require a longer timeout for the deletion to complete. The default is 15 minutes. Set this variable to change the `delete` value in the `timeouts` block. [Learn more](https://developer.hashicorp.com/terraform/language/resources/syntax#operation-timeouts)."
-  default     = "15m"
+  default     = "60m"
 }
 
 variable "configuration" {

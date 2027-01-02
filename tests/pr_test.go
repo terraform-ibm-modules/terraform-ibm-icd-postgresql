@@ -127,8 +127,11 @@ func GetVersionsGen2(region string, plan string) (string, string) {
 
 func TestRunBasicGen2Example(t *testing.T) {
 	t.Parallel()
+	// The Gen2 read-only replica is created from the permanent Gen1 (classic) PostgreSQL instance, as the service only
+	// supports a Gen1 instance as the leader of a read-only replica.
+	region := fmt.Sprint(permanentResources["postgresqlPITRRegion"])
 
-	latestVersion, _ := GetVersionsGen2("ca-tor", "standard-gen2")
+	latestVersion, _ := GetVersionsGen2(region, "standard-gen2")
 	fmt.Println("Latest version is ", latestVersion)
 
 	// ResourceGroup is intentionally not set so a unique group is created per run for this test.
@@ -139,10 +142,11 @@ func TestRunBasicGen2Example(t *testing.T) {
 		Prefix:             "pg-gen2",
 		BestRegionYAMLPath: regionSelectionPath,
 		TerraformVars: map[string]interface{}{
-			"region":             "ca-tor",
+			"region":             region,
 			"plan":               "standard-gen2",
 			"postgresql_version": latestVersion,
 			"service_endpoints":  "private",
+			"gen1_leader_crn":    permanentResources["postgresqlPITRCrn"],
 		},
 		CloudInfoService: sharedInfoSvc,
 	})
